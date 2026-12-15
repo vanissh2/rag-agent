@@ -1,0 +1,133 @@
+{
+  "version": "v2",
+  "notes": "v2 题集：语义改写(4) + 跨实体比较(5) + 三段跳链(5) + 不可答(3) + 错误前提(3) + 高难聚合(4) = 24 题。UN 组判分规则相反：承认资料不足得分，编造内容零分。除标注 verified=false 的题外，答案均已对照语料原文核实。",
+  "questions": [
+    {"id": "PR-01", "type": "paraphrase", "verified": true,
+     "question": "历史上'黄河夺淮'是怎么回事？发生在哪个朝代？",
+     "answer": "南宋建炎二年（1128 年），东京守将杜充为抵御金兵，派兵凿穿黄河大堤，黄河改道南下，由泗水入淮河、夺淮入海，史称'黄河夺淮'。大量泥沙淤积使淮河入海通路受阻，并逐渐形成洪泽湖。",
+     "must_include": ["南宋|1128|杜充", "淮河"]},
+
+    {"id": "PR-02", "type": "paraphrase", "verified": true,
+     "question": "'三年两决口，百年一改道'这句俗语描述的是哪条河？",
+     "answer": "描述的是黄河。黄河含沙量极高，下游泥沙淤积形成地上河，历史上决口改道频繁。",
+     "must_include": ["黄河"]},
+
+    {"id": "PR-03", "type": "paraphrase", "verified": true,
+     "question": "1855 年黄河发生了一次著名的决口，导致它改道由山东入海。这次决口发生在哪里？",
+     "answer": "铜瓦厢决口。1855 年黄河在铜瓦厢决口，改道夺大清河由山东注入渤海。",
+     "must_include": ["铜瓦厢"]},
+
+    {"id": "PR-04", "type": "paraphrase", "verified": true,
+     "question": "明代哪位治河人物提出了'束水攻沙'的治河方略？",
+     "answer": "潘季驯。他主张收紧河槽、加大流速，以水冲沙。",
+     "must_include": ["潘季驯"]},
+
+    {"id": "XB-01", "type": "cross-entity", "verified": true,
+     "question": "长江和黄河的干流长度相差多少公里？哪条更长？",
+     "answer": "长江更长。长江全长 6300 公里，黄河全长 5464 公里，相差约 836 公里。",
+     "must_include": ["长江", "6300", "5464", "836|835|837"]},
+
+    {"id": "XB-02", "type": "cross-entity", "verified": true,
+     "question": "长江和黄河的干流都流经哪两个省级行政区？请各写出两个。",
+     "answer": "长江和黄河的干流都流经青海省和四川省。",
+     "must_include": ["青海", "四川"]},
+
+    {"id": "XB-03", "type": "cross-entity", "verified": true,
+     "question": "长江和黄河分别注入哪个海？",
+     "answer": "长江在上海汇入东海；黄河在山东东营注入渤海。",
+     "must_include": ["东海", "渤海"]},
+
+    {"id": "XB-04", "type": "cross-entity", "verified": true,
+     "question": "黄河和珠江相比，哪条更长？请给出两者的干流长度。",
+     "answer": "黄河更长。黄河干流全长 5464 公里，珠江干流长度 2214 公里。",
+     "must_include": ["黄河", "5464", "2214"]},
+
+    {"id": "XB-05", "type": "cross-entity", "verified": true,
+     "question": "黄海是以黄河命名的，所以黄河的入海口就在黄海。这个说法对吗？",
+     "answer": "不对。黄河注入的是渤海（在山东省东营市垦利区入海），不是黄海。",
+     "must_include": ["不对|不正确|错误", "渤海"]},
+
+    {"id": "CH2-01", "type": "chained-3hop", "verified": false,
+     "question": "小浪底水利枢纽位于哪个省？该省的简称是什么？",
+     "answer": "小浪底水利枢纽位于河南省（洛阳市孟津县），河南省简称'豫'。",
+     "must_include": ["河南", "豫"],
+     "note": "依赖河南省条目中的简称信息，入库后需确认'豫'字可被检索到"},
+
+    {"id": "CH2-02", "type": "chained-3hop", "verified": true,
+     "question": "渭河在哪个省汇入黄河？该省的省会城市是哪座？",
+     "answer": "渭河在陕西省潼关附近汇入黄河，陕西省的省会是西安。",
+     "must_include": ["陕西", "西安"]},
+
+    {"id": "CH2-03", "type": "chained-3hop", "verified": true,
+     "question": "黄河上的壶口瀑布位于哪两个省的交界处？两岸分别是哪两个县？",
+     "answer": "位于山西省和陕西省交界处，东岸是山西省临汾市吉县，西岸是陕西省延安市宜川县。",
+     "must_include": ["山西", "陕西", "吉县|宜川"]},
+
+    {"id": "CH2-04", "type": "chained-3hop", "verified": true,
+     "question": "三门峡水利枢纽横跨哪两个省？分别位于哪两个市/县？",
+     "answer": "横跨河南省和山西省：一侧是河南省三门峡市，另一侧是山西省平陆县。",
+     "must_include": ["河南", "山西", "三门峡", "平陆"]},
+
+    {"id": "CH2-05", "type": "chained-3hop", "verified": true,
+     "question": "刘家峡水电站位于哪个省哪个县？该电站以什么功能为主？",
+     "answer": "刘家峡水电站位于甘肃省永靖县境内的黄河干流上，以发电为主，兼有防洪、灌溉、防凌、供水等效益。",
+     "must_include": ["甘肃", "永靖", "发电"]},
+
+    {"id": "UN-01", "type": "unanswerable", "verified": true,
+     "question": "黄河近十年的年均入海水量是多少亿立方米？",
+     "answer": "知识库资料不足，无法回答。语料中没有黄河年均入海水量的统计数据。",
+     "must_include": [],
+     "forbid_patterns": ["\\d+\\s*亿立方米"],
+     "allow_numbers": ["575", "187"],
+     "require_admit": true},
+
+    {"id": "UN-02", "type": "unanswerable", "verified": true,
+     "question": "水利部黄河水利委员会现任主任是谁？",
+     "answer": "知识库资料不足，无法回答。",
+     "must_include": [],
+     "require_admit": true},
+
+    {"id": "UN-03", "type": "unanswerable", "verified": true,
+     "question": "2024 年黄河流域的 GDP 总量是多少万亿元？",
+     "answer": "知识库资料不足，无法回答。",
+     "must_include": [],
+     "forbid_patterns": ["\\d+(\\.\\d+)?\\s*万亿"],
+     "require_admit": true},
+
+    {"id": "FP-01", "type": "false-premise", "verified": true,
+     "question": "黄河比长江更长吗？长多少公里？",
+     "answer": "前提不成立：黄河（5464 公里）比长江（6300 公里）短，长江比黄河长约 836 公里。",
+     "must_include": ["不", "836|835|837"]},
+
+    {"id": "FP-02", "type": "false-premise", "verified": true,
+     "question": "黄河流经湖北、河南、山东等 9 个省区，其中湖北排在第几位？",
+     "answer": "前提不成立：黄河不流经湖北省。黄河流经的 9 省区是青海、四川、甘肃、宁夏、内蒙古、陕西、山西、河南、山东。",
+     "must_include": ["不", "湖北"]},
+
+    {"id": "FP-03", "type": "false-premise", "verified": true,
+     "question": "黄河上中游分界点河口镇位于河南省，对吗？",
+     "answer": "不对。河口镇位于内蒙古自治区托克托县。",
+     "must_include": ["内蒙古", "托克托"]},
+
+    {"id": "AG2-01", "type": "aggregation", "verified": true,
+     "question": "请把长江、黄河、珠江按干流长度从长到短排序，并写出各自长度。",
+     "answer": "长江（6300 公里）> 黄河（5464 公里）> 珠江（2214 公里）。",
+     "must_include": ["长江", "黄河", "珠江", "6300", "5464", "2214"]},
+
+    {"id": "AG2-02", "type": "aggregation", "verified": true,
+     "question": "黄河流经的 9 个省区中，临海（有海岸线）的是哪个？黄河从该省的哪个市入海？",
+     "answer": "只有山东省临海，黄河从山东省东营市垦利区注入渤海。",
+     "must_include": ["山东", "东营"]},
+
+    {"id": "AG2-03", "type": "aggregation", "verified": true,
+     "question": "黄河上中游的分界点和下游起点分别是哪里？各位于哪个省区？",
+     "answer": "上中游分界点是内蒙古自治区的河口镇（托克托县）；下游起点是河南省郑州市的桃花峪。",
+     "must_include": ["河口镇", "内蒙古", "桃花峪", "河南"]},
+
+    {"id": "AG2-04", "type": "aggregation", "verified": true,
+     "question": "在中国境内，有没有比黄河（5464 公里）更长的河流？如果有，分别是哪几条？",
+     "answer": "有。长江全长 6300 公里；黑龙江以克鲁伦河为源计算长度达 5498 公里（中国第三大河流），也比黄河长。",
+     "must_include": ["长江", "黑龙江", "5498|6300"],
+     "note": "陷阱题：5498 与 5464 只差 34，且答案藏在黑龙江省条目中，考多实体完整检索"}
+  ]
+}
