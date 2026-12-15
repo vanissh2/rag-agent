@@ -1,0 +1,14 @@
+langchain-openai
+langchain-postgres
+langchain-huggingface
+langchain-text-splitters
+psycopg[binary]
+requests
+sentence-transformers
+langchain-classic
+Brotli>=1.2.0
+langchain-redis
+pika
+langchain>=1.0,<2.0
+mcp<2
+langchain-mcp-adapters>=0.1.0

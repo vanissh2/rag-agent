@@ -1,0 +1,32 @@
+# 密钥与环境
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 模型与向量库数据（几百 MB，绝不能进 git）
+models/
+*.bin
+*.safetensors
+data/chroma/
+*.sqlite3
+
+# 运行时产物（含真实对话内容）
+sessions/
+logs/
+*.log
+eval_results/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+
+# 自建语料（爬取内容，版权原因不发布）
+data/corpus*.txt
+data/failed.txt
